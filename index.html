@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Trend Treasure</title>
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+  
+  <script src="https://js.stripe.com/v3/"></script>
+</head>
+<body>
+
+  <header>
+    <div class="logo-container">
+      <img src="logo.png" alt="Trend Treasure Logo" class="logo">
+      <h1>Trend Treasure</h1>
+    </div>
+    <div class="cart-icon" onclick="openCart()">
+      🛒 <span id="cart-count">0</span>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="hero-content">
+      <h2>🔥 Trending Products You Can't Resist!</h2>
+      <p>Discover the hottest TikTok viral products of 2026 — kitchen gadgets, electronics, fashion, and more!</p>
+      <a href="#product-grid" class="btn-hero">Shop Now</a>
+    </div>
+    <img src="https://i.imgur.com/6b2YtV8.png" alt="Trending products banner" class="hero-img">
+  </section>
+
+  <section class="products">
+    <h2>Featured Products</h2>
+    <input type="text" id="search" placeholder="Search products..." oninput="renderProducts()">
+    <select id="category" onchange="renderProducts()">
+      <option value="all">All</option>
+      <option value="kitchen">Kitchen</option>
+      <option value="electronics">Electronics</option>
+      <option value="clothing">Clothing</option>
+    </select>
+    <div class="product-grid" id="product-grid"></div>
+  </section>
+
+  <section class="hot-deals">
+    <h2>🔥 Hot Deals</h2>
+    <div class="carousel">
+      <div class="carousel-track" id="hot-deals-track"></div>
+      <button class="carousel-btn prev" id="prev-btn">&#10094;</button>
+      <button class="carousel-btn next" id="next-btn">&#10095;</button>
+    </div>
+  </section>
+
+  <div id="cart-popup" class="cart-popup">
+    <h2>Your Cart</h2>
+    <div id="cart-items"></div>
+    <p>Total: $<span id="cart-total">0.00</span></p>
+    <button id="checkout-btn">Checkout</button> 
+    <button onclick="closeCart()">Close</button>
+  </div>
+
+  <div id="checkout-popup" class="checkout-popup">
+    <h2>Checkout</h2>
+    <form id="checkout-form">
+      <label>Name</label>
+      <input type="text" id="customer-name" required>
+      <label>Address</label>
+      <input type="text" id="customer-address" required>
+      <label>Email</label>
+      <input type="email" id="customer-email" required>
+      <button type="submit">Place Order</button>
+    </form>
+    <button onclick="closeCheckout()">Close</button>
+  </div>
+
+  <div id="cart-notification">✅ Added to cart!</div>
+
+  <button id="backToTop" onclick="scrollToTop()">↑ Top</button>
+
+  <script src="script.js"></script>
+</body>
+</html>
